@@ -1,0 +1,60 @@
+body {
+     font-family: Arial, Helvetica, sans-serif;
+     font-size: 15px;
+     color: #555555;
+     background-color: rgb(232, 235, 237);
+ }
+h1 {
+    color: #000000;
+}
+li {
+    font-size: 16px;
+    font-style: normal;
+    font-weight: normal;
+ }
+a {
+    color: #000000;
+    text-decoration: none;
+ }
+ a:hover {
+     text-decoration: underline;
+     font-weight: bold;
+     font-size: 14px;
+     color: gold;
+ }
+ a:visited {
+     color: #ed2323;
+ }
+ .resumeListHeading {
+     font-weight: bold;
+     font-style: normal;
+ }
+ .underline {text-decoration: underline;}
+.bold {font-weight: bold;}
+.justify {text-align: justify;}
+
+.homebg {
+    background-image: url('../images/background.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.box1 {
+    border-width: 1px;
+    border-style: solid;
+}   
+
+.box2 {
+    background-color: rgba(255, 255, 255, 0.8);
+    padding: 20px;
+    border-radius: 10px;
+    max-width: 600px;
+    margin: 50px auto;
+}
+
+.italic {
+    font-style: italic;
+}

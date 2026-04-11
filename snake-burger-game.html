@@ -1,0 +1,242 @@
+<!--
+Treyton DeLong
+April 10 2026
+Online Section-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>In-N-Out Snake Game</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #d62300;
+            color: #ffffff;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+
+        p {
+            font-size: 14px;
+            margin: 5px 0 15px 0;
+        }
+
+        #score {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        canvas {
+            background-color: #fff8ee;
+            border: 4px solid #ffffff;
+            display: block;
+            margin: 0 auto;
+        }
+
+        #message {
+            font-size: 16px;
+            margin-top: 12px;
+            min-height: 24px;
+        }
+
+        button {
+            margin-top: 12px;
+            padding: 10px 28px;
+            font-size: 15px;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #ffffff;
+            color: #d62300;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background-color: #ffd700;
+            color: #000000;
+        }
+
+        .nav-link {
+            display: inline-block;
+            margin-top: 18px;
+            color: #ffffff;
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        .nav-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🍔 In-N-Out Snake 🍔</h1>
+    <p>Eat the burgers. Don't hit the walls or yourself.</p>
+    <div id="score">Score: 0</div>
+
+    <canvas id="gameCanvas" width="400" height="400"></canvas>
+
+    <div id="message">Press Start to play!</div>
+    <br>
+    <button onclick="startGame()">Start</button>
+
+    <br>
+    <a class="nav-link" href="../final project/in-n-out-final.html">← Back to In-N-Out Page</a>
+
+    <script>
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        const box = 20;
+        const cols = canvas.width / box;
+        const rows = canvas.height / box;
+
+        let snake, dir, food, score, gameLoop, running;
+
+        function initGame() {
+            snake = [{ x: 10, y: 10 }];
+            dir = { x: 1, y: 0 };
+            score = 0;
+            running = true;
+            document.getElementById('score').textContent = 'Score: 0';
+            document.getElementById('message').textContent = 'Use arrow keys to move!';
+            placeFood();
+        }
+
+        function placeFood() {
+            food = {
+                x: Math.floor(Math.random() * cols),
+                y: Math.floor(Math.random() * rows)
+            };
+            // make sure food doesn't land on snake
+            for (let seg of snake) {
+                if (seg.x === food.x && seg.y === food.y) {
+                    placeFood();
+                    return;
+                }
+            }
+        }
+
+        function drawRect(x, y, color) {
+            ctx.fillStyle = color;
+            ctx.fillRect(x * box, y * box, box, box);
+        }
+
+        function draw() {
+            // background
+            ctx.fillStyle = '#fff8ee';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // grid lines (subtle)
+            ctx.strokeStyle = 'rgba(214,35,0,0.08)';
+            ctx.lineWidth = 0.5;
+            for (let i = 0; i < cols; i++) {
+                ctx.beginPath();
+                ctx.moveTo(i * box, 0);
+                ctx.lineTo(i * box, canvas.height);
+                ctx.stroke();
+            }
+            for (let j = 0; j < rows; j++) {
+                ctx.beginPath();
+                ctx.moveTo(0, j * box);
+                ctx.lineTo(canvas.width, j * box);
+                ctx.stroke();
+            }
+
+            // food — draw burger emoji
+            ctx.font = `${box - 2}px Arial`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('🍔', food.x * box + box / 2, food.y * box + box / 2);
+
+            // snake body
+            for (let i = 1; i < snake.length; i++) {
+                drawRect(snake[i].x, snake[i].y, '#a81b00');
+                ctx.strokeStyle = '#fff8ee';
+                ctx.lineWidth = 1;
+                ctx.strokeRect(snake[i].x * box, snake[i].y * box, box, box);
+            }
+
+            // snake head
+            drawRect(snake[0].x, snake[0].y, '#d62300');
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(snake[0].x * box, snake[0].y * box, box, box);
+        }
+
+        function update() {
+            const head = {
+                x: snake[0].x + dir.x,
+                y: snake[0].y + dir.y
+            };
+
+            // wall collision
+            if (head.x < 0 || head.x >= cols || head.y < 0 || head.y >= rows) {
+                endGame();
+                return;
+            }
+
+            // self collision
+            for (let seg of snake) {
+                if (seg.x === head.x && seg.y === head.y) {
+                    endGame();
+                    return;
+                }
+            }
+
+            snake.unshift(head);
+
+            // ate food
+            if (head.x === food.x && head.y === food.y) {
+                score++;
+                document.getElementById('score').textContent = 'Score: ' + score;
+                placeFood();
+            } else {
+                snake.pop();
+            }
+
+            draw();
+        }
+
+        function endGame() {
+            running = false;
+            clearInterval(gameLoop);
+            draw();
+            document.getElementById('message').textContent = `Game over! Final score: ${score}. Press Start to play again.`;
+        }
+
+        function startGame() {
+            clearInterval(gameLoop);
+            initGame();
+            draw();
+            gameLoop = setInterval(update, 130);
+        }
+
+        document.addEventListener('keydown', function (e) {
+            if (!running) return;
+            if (e.key === 'ArrowUp'    && dir.y === 0) dir = { x: 0, y: -1 };
+            if (e.key === 'ArrowDown'  && dir.y === 0) dir = { x: 0, y: 1 };
+            if (e.key === 'ArrowLeft'  && dir.x === 0) dir = { x: -1, y: 0 };
+            if (e.key === 'ArrowRight' && dir.x === 0) dir = { x: 1, y: 0 };
+        });
+
+        // draw initial screen
+        ctx.fillStyle = '#fff8ee';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = '#d62300';
+        ctx.font = 'bold 20px Arial';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('Press Start!', canvas.width / 2, canvas.height / 2);
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,108 @@
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    color: #333;
+    margin: 0;
+    padding: 0; 
+}
+
+/* Fixed the class selector by adding the dot */
+.homebg {
+    background-image: url('../final project/assets/innout-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+
+h1 {
+    color: #fff;
+    font-size: 22px;
+    margin: 0;
+}
+
+h2 {
+    color: #d62300;
+    font-size: 1.5rem;
+    margin-top: 30px;
+    border-bottom: 1px solid #ffcc00;
+    padding-bottom: 5px;
+}
+
+h4 {
+    color: #d62300;
+    margin-bottom: 10px;
+}
+
+a {
+    color: #d62300;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+a:hover {
+    text-decoration: underline;
+    color: #ffcc00;
+}
+
+.header {
+    background-color: #d62300;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    box-sizing: border-box;
+    z-index: 100;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.leftmenu {
+    position: fixed;
+    top: 80px;
+    left: 20px;
+    width: 120px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.mainbody {
+    margin: 100px 200px 60px 180px; /* Top, Right, Bottom, Left */
+    background: rgba(255, 255, 255, 0.9);
+    padding: 30px;
+    border-radius: 8px;
+    min-height: 100vh;
+}
+
+.rightmenu {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    width: 150px;
+    background: white;
+    padding: 15px;
+    border: 2px solid #d62300;
+    border-radius: 5px;
+}
+
+.burger-img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    margin: 20px 0;
+}
+
+.footer {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    background-color: #d62300;
+    color: #fff;
+    text-align: center;
+    padding: 10px 0;
+    font-size: 12px;
+}
